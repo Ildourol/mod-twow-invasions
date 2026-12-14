@@ -142,3 +142,9 @@ For bot phantoms, install [TortoiseBots](https://github.com/tortoise-wow-stack/T
 - Licensed under **GPL v2**.
 - **ComfyCraft**: Original invasion system concept, items, and mechanics.
 - **tortoise-wow & TortoiseBots**: Native Turtle vMaNGOS architecture, standalone decoupling, non-intrusive FFA hostility, and autonomous PlayerBot phantom integrations.
+
+## Database Setup (VMaNGOS)
+
+`Database.AutoUpdate.Enabled = 1` in `mangosd.conf` does **not** auto-import this module's SQL files. Manually import:
+- `data/sql/character/*.sql` into your `characters` database
+- `data/sql/world/*.sql` into your `mangos` (world) database

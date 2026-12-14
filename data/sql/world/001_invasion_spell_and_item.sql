@@ -59,12 +59,14 @@ VALUES (6400241, 0, 17, 100035, 1, 0, 'Invasions: give one Invader\'s Sigil');
 -- Creature Template: Mordrin the Marked
 DELETE FROM `creature_template` WHERE `entry` = 100031;
 INSERT INTO `creature_template`
-  (`entry`, `name`, `subname`, `display_id1`, `faction`, `npc_flags`, `gossip_menu_id`,
-   `level_min`, `level_max`, `health_min`, `health_max`, `armor`, `unit_class`, `type`,
-   `speed_walk`, `speed_run`, `scale`, `base_attack_time`, `ranged_attack_time`,
-   `dmg_min`, `dmg_max`, `movement_type`, `inhabit_type`, `regeneration`, `ai_name`)
+  (`entry`, `name`, `subname`, `display_id1`, `display_scale1`, `display_probability1`, `display_total_probability`,
+   `faction`, `npc_flags`, `gossip_menu_id`,
+   `level_min`, `level_max`, `health_multiplier`, `armor_multiplier`, `damage_multiplier`,
+   `unit_class`, `type`, `speed_walk`, `speed_run`, `base_attack_time`, `ranged_attack_time`,
+   `movement_type`, `inhabit_type`, `ai_name`)
 VALUES
-  (100031, 'Mordrin the Marked', 'Invasions', 2873, 35, 1, 64030,
-   60, 60, 4007, 4007, 3272, 1, 7,
-   1.0, 1.14286, 1.0, 2000, 2000,
-   100, 150, 0, 3, 1, '');
+  (100031, 'Mordrin the Marked', 'Invasions', 2873, 1.0, 100, 100,
+   35, 1, 64030,
+   60, 60, 1.0, 1.0, 1.0,
+   1, 7, 1.0, 1.14286, 2000, 2000,
+   0, 3, '');
