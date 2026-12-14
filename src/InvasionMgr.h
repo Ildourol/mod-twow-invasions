@@ -4,6 +4,7 @@
 #include "Common.h"
 #include "ObjectGuid.h"
 #include "SharedDefines.h"
+#include <mutex>
 #include <unordered_map>
 #include <vector>
 
@@ -111,6 +112,7 @@ private:
     std::unordered_map<ObjectGuid, time_t> m_botCooldowns;
     std::unordered_map<ObjectGuid, time_t> m_invaderCooldowns;
     uint32 m_botCheckTimer = 0;
+    mutable std::recursive_mutex m_mutex;
 };
 
 #define sInvasionMgr InvasionManager::instance()

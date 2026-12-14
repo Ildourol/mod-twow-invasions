@@ -820,6 +820,8 @@ void InvasionManager::OnPlayerDeath(Player* victim, Unit* killer)
     if (!victim)
         return;
 
+    std::lock_guard<std::recursive_mutex> lock(m_mutex);
+
     for (auto& inv : m_invasions)
     {
         bool const victimIsInvader = (inv.invader == victim->GetObjectGuid());
