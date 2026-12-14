@@ -140,10 +140,6 @@ bool InvasionManager::IsInSafeZone(Player const* player) const
     if (player->GetRestType() == REST_TYPE_IN_CITY || player->GetRestType() == REST_TYPE_IN_TAVERN)
         return true;
 
-    // Sanctuary zones
-    if (player->HasFlag(PLAYER_FLAGS, PLAYER_FLAGS_SANCTUARY))
-        return true;
-
     return false;
 }
 
@@ -315,12 +311,6 @@ bool InvasionManager::IsValidDefender(Player* invader, Player* target) const
             return false;
     }
 
-    if (!sConfig.GetBoolDefault("Invasion.AllowInSanctuaries", false))
-    {
-        if (target->HasFlag(PLAYER_FLAGS, PLAYER_FLAGS_SANCTUARY))
-            return false;
-    }
-
     return IsAvailableForInvasion(target);
 }
 
@@ -371,7 +361,7 @@ void InvasionManager::GrantInvaderCooldown(Player* invader)
     time_t const endTime = now + seconds;
 
     invader->AddSpellCooldown(spellId, 0, endTime);
-    invader->SendSpellCooldown(spellId, seconds * IN_MILLISECONDS, invader->GetObjectGuid());
+    invader->SendSpellCooldown(spellId, std::chrono::milliseconds(seconds * IN_MILLISECONDS), invader->GetObjectGuid());
 
     DebugLog("Granted invader cooldown to %s for %u seconds", invader->GetName(), seconds);
 }
@@ -733,7 +723,7 @@ void InvasionManager::SendHome(Invasion const& inv, Player* invader)
         return;
 
     if (inv.leaveKit != NO_KIT)
-        invader->SendPlaySpellVisual(inv.leaveKit ? inv.leaveKit : LEAVE_KIT);
+        invader->SendPlaySpellVisualKit(inv.leaveKit ? inv.leaveKit : LEAVE_KIT);
 
     invader->TeleportTo(inv.origin.mapId, inv.origin.x, inv.origin.y, inv.origin.z, inv.origin.o);
 }
@@ -859,7 +849,7 @@ void InvasionManager::OnPlayerDeath(Player* victim, Unit* killer)
         else
         {
             Conclude(inv, "They are forgiven.", "You have been forgiven.", 0, winner);
-            victim->SendPlaySpellVisual(DEATH_KIT);
+            victim->SendPlaySpellVisualKit(DEATH_KIT);
 
             PendingRevive r;
             r.guid = victim->GetObjectGuid();
@@ -970,7 +960,7 @@ bool InvasionManager::Withdraw(Player* invader)
                 m_invasions.erase(itr);
                 return true;
             case PHASE_FIGHTING:
-                invader->SendPlaySpellVisual(ESCAPE_KIT);
+                invader->SendPlaySpellVisualKit(ESCAPE_KIT);
                 itr->leaveKit = NO_KIT;
                 Conclude(*itr, "You abandon the rite. You forfeit.", "Your forgiver withdrew. You remain.",
                          WITHDRAW_PULL_MS, itr->defender);
@@ -1176,9 +1166,9 @@ void InvasionManager::Update(uint32 diff)
                     if (!inv.arrivalFxMs)
                     {
                         if (!inv.keepStealth)
-                            invader->SendPlaySpellVisual(ARRIVE_KIT);
+                            invader->SendPlaySpellVisualKit(ARRIVE_KIT);
                         if (defender)
-                            defender->SendPlaySpellVisual(MARK_KIT);
+                            defender->SendPlaySpellVisualKit(MARK_KIT);
                         inv.arrivalFx = false;
                     }
                 }
