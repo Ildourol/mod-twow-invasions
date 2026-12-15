@@ -1,0 +1,129 @@
+# =============================================================================
+# mod-twow-invasions: World PvP Invasions & PlayerBot Phantoms
+# =============================================================================
+[ModuleConf]
+
+# Enable or disable the entire Invasion module (Default: 1)
+Invasion.Enable = 1
+
+# Debug Logging (0 = Off, 1 = Verbose console & server log diagnostics)
+Invasion.Debug = 0
+
+# -----------------------------------------------------------------------------
+# Access Modes & Capabilities
+# -----------------------------------------------------------------------------
+# Mode 1 = Autolearned Spell only (Default)
+# Mode 2 = Optional Talisman / Item only (Invader's Sigil + Mordrin the Marked)
+# Mode 3 = Hybrid (Both Spell and Item enabled simultaneously)
+Invasion.AccessMode = 1
+
+# Minimum level required to learn and use the invasion rite (Default: 10)
+Invasion.MinLevel = 10
+
+# Spell ID used for the invasion rite (Default: 44090 - Bloodstone Ritual)
+Invasion.SpellId = 44090
+
+# Enable the physical Talisman (Item 100035) & NPC Mordrin the Marked (Entry 100031)
+# (Default: 0 / Off; automatically active if AccessMode is 2 or 3)
+Invasion.EnableTalisman = 0
+
+# -----------------------------------------------------------------------------
+# Matchmaking & Arena Rules
+# -----------------------------------------------------------------------------
+# Level bracket range (+/- levels) for finding an eligible opponent (Default: 3)
+# The bracket is strictly symmetrical: [PlayerLevel - LevelRange, PlayerLevel + LevelRange].
+# Example 1: At Level 25 with LevelRange = 3, matches targets between Level 22 and 28.
+# Example 2: At Level 10 with LevelRange = 3, matches targets between Level 10 and 13 (held at MinLevel floor).
+Invasion.LevelRange = 3
+
+# Allow same-faction invasions (Alliance vs Alliance, Horde vs Horde)
+# 1 = Enabled (Default, allows cross-faction and same-faction Dark Souls-style invasions)
+# 0 = Disabled (Strictly opposing faction only: Alliance vs Horde)
+Invasion.AllowSameFaction = 1
+
+# Allow targets inside capital cities and taverns / resting areas to be invaded
+# 0 = Disabled (Default: Cities, taverns, and inns are protected safe zones against being invaded)
+# 1 = Enabled (Allows defending players to be invaded anywhere in cities and taverns)
+Invasion.AllowInCities = 0
+
+# Allow targets inside peaceful sanctuary zones to be invaded (Moonglade, Light's Hope, Cenarion Hold)
+# 0 = Disabled (Default: Sanctuary areas are protected safe zones against being invaded)
+# 1 = Enabled
+Invasion.AllowInSanctuaries = 0
+
+# Allow casting the invasion rite from safe zones or capital cities
+# 0 = Disabled (Default: Invaders must venture into the open world to cast and initiate an invasion)
+# 1 = Enabled (Invaders can cast and invade from safe zones/cities; defenders in safe zones remain protected)
+Invasion.AllowInvadeFromSafeZones = 0
+
+# Cooldown in seconds placed on the invader after completing an invasion
+# 0 = No cooldown (original ComfyCraft behavior, hunt again immediately)
+# >0 = Prevents spamming and displays rotating cooldown clock on action bar (Default: 60)
+Invasion.InvaderCooldownSeconds = 60
+
+# Warning countdown in seconds before the invader lands behind the target (Default: 5)
+Invasion.WarnSeconds = 5
+
+# Maximum duration of an invasion duel in seconds (Default: 300 / 5 minutes)
+# When this timer expires, the match concludes as a draw and invader is teleported home.
+Invasion.DurationSeconds = 300
+
+# Respite immunity time in seconds for defenders after being invaded (Default: 600 / 10 minutes)
+Invasion.RespiteSeconds = 600
+
+# Distance in yards behind defender to land on arrival (Default: 10)
+Invasion.ArriveDistance = 10
+
+# Return delay in seconds for victorious invader before being sent home (Default: 5)
+Invasion.ReturnSeconds = 5
+
+# Death linger in seconds for fallen invader lying on site before ride home (Default: 10)
+Invasion.DeathLingerSeconds = 10
+
+# Revive delay in seconds once fallen invader arrives back home (Default: 3)
+Invasion.ReviveSeconds = 3
+
+# -----------------------------------------------------------------------------
+# Victory Rewards
+# -----------------------------------------------------------------------------
+# Bonus PvP Honor awarded to the victor (Default: 75)
+Invasion.RewardHonor = 75
+
+# Bonus Gold awarded to the victor in copper (Default: 5000 = 50 silver)
+Invasion.RewardMoney = 5000
+
+# -----------------------------------------------------------------------------
+# PlayerBot Matrix & Extended Balance Options
+# -----------------------------------------------------------------------------
+# Allow human players to invade wandering PlayerBots if no humans are available (Default: 1)
+Invasion.AllowPlayerToBot = 1
+
+# Allow autonomous PlayerBots to invade real human players (Default: 1)
+Invasion.AllowBotToPlayer = 1
+
+# Allow autonomous PlayerBots to invade other PlayerBots (Default: 1)
+Invasion.AllowBotToBot = 1
+
+# Interval in seconds between bot invasion attempts (Default: 300 / 5 minutes)
+Invasion.BotInvasionInterval = 300
+
+# Percentage chance (1-100) per interval check to launch a bot invasion (Default: 30)
+Invasion.BotInvasionChance = 30
+
+# Cooldown in seconds before an individual bot can participate in another invasion (Default: 600)
+Invasion.BotCooldownSeconds = 600
+
+# Maximum concurrent bot invasions running at the same time across the realm (Default: 3)
+Invasion.BotMaxActiveInvasions = 3
+
+# Force bots to actively engage and attack their opponent when teleported (Default: 1)
+# Ensures both attacker and defender bots target each other and fight like normal PvP
+Invasion.BotEngagePvP = 1
+
+# PvP strategies applied to PlayerBot AI during an invasion duel (Default: "+pvp,+world pvp")
+# Activates native TortoiseBots PvP combat decision trees
+Invasion.BotPvPStrategies = "+pvp,+world pvp"
+
+# Reset bot AI to default non-combat state after an invasion concludes (Default: 1)
+# Restores default strategies and clears lingering combat targets
+Invasion.BotResetAI = 1
