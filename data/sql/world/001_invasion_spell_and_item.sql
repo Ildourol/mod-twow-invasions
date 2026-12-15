@@ -10,19 +10,19 @@ INSERT INTO `item_template`
   (`entry`, `class`, `subclass`, `name`, `description`, `display_id`, `quality`, `flags`,
    `buy_price`, `sell_price`, `inventory_type`, `allowable_class`, `allowable_race`,
    `item_level`, `required_level`, `stackable`, `max_count`, `bonding`, `material`, `sheath`,
-   `spellid_1`, `spelltrigger_1`, `spellcharges_1`, `script_name`)
+   `spellid_1`, `spelltrigger_1`, `spellcharges_1`)
 VALUES
   (100035, 15, 0, 'Invader\'s Sigil',
    'Right-click to hunt down someone flagged for war. You go to them.',
    22952, 3, 0,
    0, 0, 0, -1, -1,
    1, 10, 1, 1, 1, 6, 0,
-   44090, 0, 0, 'item_invasion_sigil');
+   44090, 0, 0);
 
 -- ----------------------------------------------------------------------------
--- 2. Spell 44090 (Bloodstone Ritual) Script Binding & Server Template
+-- 2. Spell 44090 (Bloodstone Ritual) - handled by InvasionPlayerScript::OnSpellCast
 -- ----------------------------------------------------------------------------
-UPDATE `spell_template` SET `script_name` = 'spell_invasion_search' WHERE `entry` = 44090;
+UPDATE `spell_template` SET `script_name` = '' WHERE `entry` = 44090 AND `script_name` = 'spell_invasion_search';
 
 -- ----------------------------------------------------------------------------
 -- 3. Mordrin the Marked (Creature 100031) - Talisman Giver NPC
