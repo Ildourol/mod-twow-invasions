@@ -10,11 +10,22 @@
 #include "World.h"
 #include "WorldSession.h"
 #include "Util.h"
+#include "Utilities/Random.h"
 #include "DBCStores.h"
 #include "Group.h"
 #include "Config/Config.h"
 
 #if defined(HAVE_TORTOISEBOTS)
+#ifndef TORTOISEBOTS_VMANGOS_HOST
+#define TORTOISEBOTS_VMANGOS_HOST 1
+#endif
+#ifndef MANGOSBOT_ZERO
+#define MANGOSBOT_ZERO 1
+#endif
+#ifndef CMANGOS
+#define CMANGOS 1
+#endif
+#include "ai/botpch.h"
 #include "runtime/PlayerbotAIStorage.h"
 #include "ai/playerbot/PlayerbotAI.h"
 #include "ai/playerbot/BotState.h"
