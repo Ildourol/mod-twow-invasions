@@ -4,20 +4,22 @@
 
 -- ----------------------------------------------------------------------------
 -- 1. The Invader's Sigil (Item 100035) - Optional Physical Talisman
+--    Keep script_name bound to InvasionItemScript so this row stays consistent
+--    with core migration 20261215114000_world.sql regardless of apply order.
 -- ----------------------------------------------------------------------------
 DELETE FROM `item_template` WHERE `entry` = 100035;
 INSERT INTO `item_template`
   (`entry`, `class`, `subclass`, `name`, `description`, `display_id`, `quality`, `flags`,
    `buy_price`, `sell_price`, `inventory_type`, `allowable_class`, `allowable_race`,
    `item_level`, `required_level`, `stackable`, `max_count`, `bonding`, `material`, `sheath`,
-   `spellid_1`, `spelltrigger_1`, `spellcharges_1`)
+   `spellid_1`, `spelltrigger_1`, `spellcharges_1`, `script_name`)
 VALUES
   (100035, 15, 0, 'Invader\'s Sigil',
    'Right-click to hunt down someone flagged for war. You go to them.',
    22952, 3, 0,
    0, 0, 0, -1, -1,
    1, 10, 1, 1, 1, 6, 0,
-   44090, 0, 0);
+   44090, 0, 0, 'item_invasion_sigil');
 
 -- ----------------------------------------------------------------------------
 -- 2. Spell 44090 (Bloodstone Ritual) - handled by InvasionPlayerScript::OnSpellCast
