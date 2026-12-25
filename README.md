@@ -13,7 +13,7 @@
 [![Engine](https://img.shields.io/badge/Core-tortoise--wow%20(vMaNGOS)-blue.svg)]()
 [![PlayerBots](https://img.shields.io/badge/AI-TortoiseBots%20Compatible-green.svg)]()
 [![Origin](https://img.shields.io/badge/Origin-ComfyCraft-purple.svg)]()
-[![License](https://img.shields.io/badge/License-GPL%20v2-red.svg)](LICENSE)
+[![License](https://img.shields.io/badge/License-GPL--2.0--or--later-red.svg)](LICENSE)
 
 ---
 
@@ -139,7 +139,7 @@ For bot phantoms, install [TortoiseBots](https://github.com/tortoise-wow-stack/T
 
 ## 📄 License & Credits
 
-- Licensed under **GPL v2**.
+- Licensed under **GNU General Public License v2 or later (`GPL-2.0-or-later`)** — see [LICENSE](LICENSE).
 - **ComfyCraft**: Original invasion system concept, items, and mechanics.
 - **tortoise-wow & TortoiseBots**: Native Turtle vMaNGOS architecture, standalone decoupling, non-intrusive FFA hostility, and autonomous PlayerBot phantom integrations.
 
